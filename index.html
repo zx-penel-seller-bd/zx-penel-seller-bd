@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZX PENEL SELLER BD</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+height:75px;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111;
+border-bottom:1px solid #292929;
+}
+.logo{font-size:19px;font-weight:900}
+.home{
+background:white;color:black;
+border:0;padding:11px 20px;
+border-radius:9px;font-weight:bold;
+}
+.container{
+max-width:650px;
+margin:auto;padding:20px;
+}
+.hero{
+text-align:center;
+padding:55px 10px 40px;
+}
+.hero h1{font-size:30px}
+.hero p{color:#999}
+.apps{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.card{
+background:#141414;
+border:1px solid #292929;
+border-radius:18px;
+padding:20px 12px;
+text-align:center;
+}
+.appicon{
+width:75px;height:75px;
+background:#252525;
+border-radius:20px;
+margin:auto;
+display:grid;
+place-items:center;
+font-size:35px;
+}
+.card h3{font-size:17px;min-height:40px}
+.price{
+font-size:27px;
+font-weight:bold;
+margin:17px 0;
+}
+.buy{
+width:100%;
+padding:14px;
+background:white;
+color:black;
+border:0;
+border-radius:10px;
+font-weight:bold;
+}
+.page{
+display:none;
+background:#141414;
+border:1px solid #292929;
+border-radius:18px;
+padding:25px;
+margin-top:25px;
+}
+.back{
+background:#292929;color:white;
+border:0;padding:12px 18px;
+border-radius:9px;
+}
+.nagad{
+margin:35px auto;
+width:190px;height:125px;
+background:#202020;
+border:1px solid #444;
+border-radius:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:10px;
+cursor:pointer;
+}
+.nagad strong{font-size:28px;color:#ff2860}
+input{
+width:100%;
+padding:16px;
+background:#080808;
+color:white;
+border:1px solid #555;
+border-radius:10px;
+margin:15px 0;
+}
+footer{
+text-align:center;
+color:#777;
+padding:40px 10px;
+}
+@media(max-width:380px){
+.apps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ZX PENEL SELLER BD</div>
+<button class="home" onclick="showHome()">HOME</button>
+</header>
+
+<main class="container">
+
+<section id="home">
+<div class="hero">
+<h1>PREMIUM APPS STORE</h1>
+<p>Choose Your Premium Application</p>
+</div>
+
+<div class="apps">
+<div class="card">
+<div class="appicon">🤖</div>
+<h3>Unlimited Guild Bot</h3>
+<div class="price">৳320</div>
+<button class="buy" onclick="buy('Unlimited Guild Bot',320)">BUY NOW</button>
+</div>
+
+<div class="card">
+<div class="appicon">🏆</div>
+<h3>Tournament Penel</h3>
+<div class="price">৳200</div>
+<button class="buy" onclick="buy('Tournament Penel',200)">BUY NOW</button>
+</div>
+</div>
+</section>
+
+<section id="payment" class="page">
+<button class="back" onclick="showHome()">← BACK</button>
+<h2 id="product"></h2>
+<h1 id="amount"></h1>
+<p>Select Payment Method</p>
+<div class="nagad" onclick="showInstructions()">
+<strong>নগদ</strong>
+<b>Nagad</b>
+<small>Click to Continue →</small>
+</div>
+</section>
+
+<section id="instructions" class="page">
+<button class="back" onclick="showPayment()">← BACK</button>
+<h2>Nagad Payment</h2>
+<p>Send Money to our Nagad Number</p>
+<h3 id="number">Nagad Number: Coming Soon</h3>
+<p>Amount:</p>
+<h2 id="payAmount"></h2>
+<p>Enter Transaction ID:</p>
+<input id="trx" placeholder="Transaction ID">
+<button class="buy" onclick="submitPayment()">SUBMIT</button>
+<p id="message"></p>
+</section>
+
+</main>
+
+<footer>© 2026 ZX PENEL SELLER BD</footer>
+
+<script>
+let selectedProduct="";
+let selectedPrice=0;
+
+function hideAll(){
+document.getElementById("home").style.display="none";
+document.getElementById("payment").style.display="none";
+document.getElementById("instructions").style.display="none";
+}
+
+function showHome(){
+hideAll();
+document.getElementById("home").style.display="block";
+}
+
+function buy(name,price){
+selectedProduct=name;
+selectedPrice=price;
+document.getElementById("product").textContent=name;
+document.getElementById("amount").textContent="৳"+price;
+hideAll();
+document.getElementById("payment").style.display="block";
+}
+
+function showPayment(){
+hideAll();
+document.getElementById("payment").style.display="block";
+}
+
+function showInstructions(){
+document.getElementById("payAmount").textContent="৳"+selectedPrice;
+hideAll();
+document.getElementById("instructions").style.display="block";
+}
+
+function submitPayment(){
+let trx=document.getElementById("trx").value.trim();
+if(!trx){
+document.getElementById("message").textContent="Enter Transaction ID!";
+return;
+}
+document.getElementById("message").textContent=
+"Payment verification is not connected yet. Download is unavailable until payment is verified.";
+}
+</script>
+
+</body>
+</html>
